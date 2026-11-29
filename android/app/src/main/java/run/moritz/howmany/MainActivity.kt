@@ -11,6 +11,7 @@ import androidx.activity.viewModels
 import androidx.core.content.IntentCompat
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 private const val TAG = "MainActivity"
@@ -26,6 +27,9 @@ class MainActivity : ComponentActivity() {
                 CountScreen(viewModel)
                 CrashPrompt()
             }
+        }
+        lifecycleScope.launch {
+            ReviewPrompt(this@MainActivity).follow(viewModel.state.map { it.phase })
         }
         // On recreation, the intent is the one already opened.
         if (savedInstanceState == null) open(intent)

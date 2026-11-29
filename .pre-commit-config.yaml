@@ -33,7 +33,7 @@ repos:
         pass_filenames: false
       - id: android-check
         name: android lint and unit tests
-        entry: bash -c 'cd android && ./gradlew -q lintDebug testDebugUnitTest'
+        entry: bash -c 'cd android && ./gradlew -q lintFossDebug lintPlayDebug testFossDebugUnitTest'
         language: system
         files: ^android/
         pass_filenames: false

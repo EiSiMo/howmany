@@ -106,6 +106,9 @@ no photo ever leaves the device. [Watch the full demo on YouTube](https://youtu.
   </tr>
 </table>
 
+The builds on GitHub and F-Droid are open source only. The one on Google Play adds Google's
+proprietary in-app review library, to ask for a review once after 50 counts.
+
 ## Usage
 
 1. Take a photo or pick one from your gallery.
@@ -130,7 +133,7 @@ repository's releases. With a phone attached via USB debugging:
 
 ```sh
 cd android
-./gradlew installRelease
+./gradlew installFossRelease
 ```
 
 [`model/`](model) exports the counting model (`uv run modal run export.py`, needs

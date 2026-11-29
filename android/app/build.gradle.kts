@@ -56,6 +56,21 @@ android {
         }
     }
 
+    // Where the app is installed from. Play's build asks for a review with Google's proprietary
+    // library, which F-Droid does not take and which only works for installs from Play anyway.
+    flavorDimensions += "store"
+    productFlavors {
+        // What GitHub and F-Droid ship: open source only.
+        create("foss") {
+            dimension = "store"
+            isDefault = true
+        }
+        create("play") {
+            dimension = "store"
+            proguardFile("proguard-play.pro")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -208,6 +223,7 @@ dependencies {
     implementation(libs.coroutines.android)
     implementation(libs.onnxruntime.android)
     implementation(libs.aboutlibraries.core)
+    "playImplementation"(libs.play.review.ktx)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.runner)
