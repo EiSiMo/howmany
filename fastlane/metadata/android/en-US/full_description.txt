@@ -1,4 +1,4 @@
-How many pipes are in that stack? How many coins on the table, windows on the building, fish in the tank? Take a photo, mark one object, and how many? counts all the others.
+How many pipes are in that stack? How many pills on the tray, people in the crowd, coins on the table? Take a photo, mark one object, and how many? counts all the others.
 
 How it works
 1. Take a photo or pick one from your gallery.
@@ -7,7 +7,7 @@ How it works
 4. Check the result: tap a point to remove a wrong one, or tap an object to add one that was missed. Drag the edges to count only part of the photo.
 
 Count anything
-how many? isn't trained on a fixed list of things. You show it what to count, so it works on pipes, boards, screws, nuts, pills, coins, eggs, fruit, bottles, books, birds, windows, tiles and much more, even with hundreds or a thousand objects in one photo.
+how many? isn't trained on a fixed list of things. You show it what to count, so it works on pipes, boards, screws, nuts, pills, coins, people, eggs, fruit, bottles, books, birds, windows, tiles and much more, even with hundreds or a thousand objects in one photo.
 
 Private by design
 Counting runs entirely on your phone. The app has no internet permission, so your photos never leave the device. No account, no ads, no tracking.

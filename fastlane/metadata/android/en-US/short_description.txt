@@ -1,1 +1,1 @@
-Count Objects in Photos
+Count pills, pipes, people and more in a photo. Offline, free, open source.
