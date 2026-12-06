@@ -156,12 +156,17 @@ object Diagnostics {
 
     /**
      * The phone's battery saver and how hot it runs, for the log: what tells whether counting is
-     * slow because Android slows the phone down.
+     * slow because Android slows the phone down. Android tells how hot it runs from Android 10.
      */
     fun power(context: Context): String {
         val power = context.getSystemService(PowerManager::class.java)
-        return "Battery saver ${if (power.isPowerSaveMode) "on" else "off"}, " +
-            "thermal status ${thermalName(power.currentThermalStatus)}"
+        val thermal =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                thermalName(power.currentThermalStatus)
+            } else {
+                "unknown before Android 10"
+            }
+        return "Battery saver ${if (power.isPowerSaveMode) "on" else "off"}, thermal status $thermal"
     }
 
     /** The report about [crash], or about how the app runs if null, as plain text. */
