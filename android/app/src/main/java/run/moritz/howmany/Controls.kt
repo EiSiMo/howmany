@@ -30,6 +30,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -40,6 +41,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -71,6 +73,7 @@ import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -81,6 +84,8 @@ import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
@@ -106,7 +111,12 @@ private val PILL_HEIGHT = 36.dp
 private val PILL_PADDING_HORIZONTAL = 16.dp
 private val PILL_PADDING_VERTICAL = 8.dp
 private val PILL_TEXT = Color.White.copy(alpha = 0.92f)
-private val COUNT_PADDING = 20.dp
+private val COUNT_PADDING = 16.dp
+// The count and the shutter's label shrink to fit on one line, down to this size, which the font
+// size setting doesn't enlarge: on the narrowest screens it already takes all the room there is.
+private val SMALLEST_TEXT = 12.dp
+// The narrowest the shutter or the count gets; the side buttons shrink to leave it this much.
+private val MIDDLE_MIN = 96.dp
 
 // The controls float in the thumb zone: a hint above the shutter, which sits this high.
 private val CONTROLS_BOTTOM = 20.dp
@@ -166,58 +176,88 @@ fun Controls(
         Spacer(Modifier.height(HINT_GAP))
         // The shutter and the count fill the room between the side buttons, with the same gaps
         // around them as between the side buttons.
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = SIDE_BUTTON_EDGE),
-            horizontalArrangement = Arrangement.spacedBy(SIDE_BUTTON_GAP),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            RoundButton(
-                painterResource(R.drawable.ic_export),
-                stringResource(R.string.export),
-                onExport,
-                enabled = phase == CountPhase.Counted,
-            )
-            RoundButton(
-                painterResource(R.drawable.ic_clear),
-                stringResource(R.string.clear),
-                onClear,
-                enabled = state.canStartOver,
-            )
-            AnimatedContent(
-                count != null,
-                Modifier.weight(1f),
-                transitionSpec = {
-                    (fadeIn() + scaleIn(initialScale = SWAP_SCALE)) togetherWith
-                        (fadeOut() + scaleOut(targetScale = SWAP_SCALE))
-                },
-                contentAlignment = Alignment.Center,
-                label = "shutter",
-            ) { counted ->
-                if (counted) {
-                    // A cleared count fades out with nothing left to copy.
-                    CountChip(revealed(), count ?: 0, Modifier.fillMaxWidth())
-                } else {
-                    Shutter(
-                        stringResource(R.string.go),
-                        stringResource(R.string.count),
-                        onCount,
-                        Modifier.fillMaxWidth(),
-                        enabled = phase != CountPhase.Empty && phase != CountPhase.Marking,
-                        busy = phase == CountPhase.Counting,
-                    )
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val sizes = ControlSizes.forWidth(maxWidth)
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = sizes.edge),
+                horizontalArrangement = Arrangement.spacedBy(sizes.gap),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RoundButton(
+                    painterResource(R.drawable.ic_export),
+                    stringResource(R.string.export),
+                    onExport,
+                    enabled = phase == CountPhase.Counted,
+                    size = sizes.button,
+                )
+                RoundButton(
+                    painterResource(R.drawable.ic_clear),
+                    stringResource(R.string.clear),
+                    onClear,
+                    enabled = state.canStartOver,
+                    size = sizes.button,
+                )
+                AnimatedContent(
+                    count != null,
+                    Modifier.weight(1f),
+                    transitionSpec = {
+                        (fadeIn() + scaleIn(initialScale = SWAP_SCALE)) togetherWith
+                            (fadeOut() + scaleOut(targetScale = SWAP_SCALE))
+                    },
+                    contentAlignment = Alignment.Center,
+                    label = "shutter",
+                ) { counted ->
+                    if (counted) {
+                        // A cleared count fades out with nothing left to copy.
+                        CountChip(revealed(), count ?: 0, Modifier.fillMaxWidth())
+                    } else {
+                        Shutter(
+                            stringResource(R.string.go),
+                            stringResource(R.string.count),
+                            onCount,
+                            Modifier.fillMaxWidth(),
+                            enabled = phase != CountPhase.Empty && phase != CountPhase.Marking,
+                            busy = phase == CountPhase.Counting,
+                        )
+                    }
                 }
+                RoundButton(
+                    painterResource(R.drawable.ic_pick_photo),
+                    stringResource(R.string.pick_photo),
+                    sources.pickPhoto,
+                    size = sizes.button,
+                )
+                RoundButton(
+                    painterResource(R.drawable.ic_take_photo),
+                    stringResource(R.string.take_photo),
+                    sources.takePhoto,
+                    onLongClick = sources.chooseCamera,
+                    longClickLabel = stringResource(R.string.choose_camera),
+                    size = sizes.button,
+                )
             }
-            RoundButton(
-                painterResource(R.drawable.ic_pick_photo),
-                stringResource(R.string.pick_photo),
-                sources.pickPhoto,
-            )
-            RoundButton(
-                painterResource(R.drawable.ic_take_photo),
-                stringResource(R.string.take_photo),
-                sources.takePhoto,
-                onLongClick = sources.chooseCamera,
-                longClickLabel = stringResource(R.string.choose_camera),
+        }
+    }
+}
+
+/**
+ * How large the round buttons beside the shutter are, how far apart and how far from the screen's
+ * edges. They shrink on narrow screens, as on large display sizes, so the shutter and the count
+ * between them keep room.
+ */
+data class ControlSizes(val button: Dp, val gap: Dp, val edge: Dp) {
+    /** The width left for the shutter or the count on a screen [width] wide. */
+    fun middle(width: Dp): Dp = width - edge * 2 - button * 4 - gap * 4
+
+    companion object {
+        /** The sizes for a screen [width] wide. */
+        fun forWidth(width: Dp): ControlSizes {
+            val full = SIDE_BUTTON_EDGE * 2 + SIDE_BUTTON_SIZE * 4 + SIDE_BUTTON_GAP * 4
+            val scale = ((width - MIDDLE_MIN) / full).coerceIn(0f, 1f)
+            return ControlSizes(
+                SIDE_BUTTON_SIZE * scale,
+                SIDE_BUTTON_GAP * scale,
+                SIDE_BUTTON_EDGE * scale,
             )
         }
     }
@@ -302,6 +342,8 @@ fun Shutter(
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = labelColor,
+            maxLines = 1,
+            autoSize = fitting(MaterialTheme.typography.titleLarge.fontSize),
         )
     }
 }
@@ -363,11 +405,12 @@ fun RoundButton(
     enabled: Boolean = true,
     onLongClick: (() -> Unit)? = null,
     longClickLabel: String? = null,
+    size: Dp = SIDE_BUTTON_SIZE,
 ) {
     val alpha by animateFloatAsState(if (enabled) 1f else DISABLED_ALPHA)
     Box(
         modifier
-            .size(SIDE_BUTTON_SIZE)
+            .size(size)
             .graphicsLayer { this.alpha = alpha }
             .floating()
             // A long press gives haptic feedback on its own.
@@ -472,6 +515,13 @@ fun CountChip(revealed: Int, count: Int, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.displaySmall.copy(fontFeatureSettings = "tnum"),
             fontWeight = FontWeight.SemiBold,
             color = Color.White,
+            maxLines = 1,
+            autoSize = fitting(MaterialTheme.typography.displaySmall.fontSize),
         )
     }
 }
+
+/** Text on one line at [largest], or smaller if it does not fit. */
+@Composable
+private fun fitting(largest: TextUnit) =
+    TextAutoSize.StepBased(with(LocalDensity.current) { SMALLEST_TEXT.toSp() }, largest)

@@ -1,6 +1,8 @@
 package run.moritz.howmany
 
+import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import run.moritz.howmany.counting.Box
 import run.moritz.howmany.counting.Point
@@ -34,5 +36,27 @@ class ControlsTest {
             R.string.error_export_failed,
             hint(counted.copy(error = CountError.ExportFailed)),
         )
+    }
+
+    @Test
+    fun `keeps the buttons at full size where there is room`() {
+        val sizes = ControlSizes.forWidth(411.dp)
+        assertEquals(56.dp, sizes.button)
+        assertEquals(8.dp, sizes.gap)
+        assertEquals(16.dp, sizes.edge)
+    }
+
+    @Test
+    fun `shrinks the buttons on narrow screens to leave the count room`() {
+        for (width in listOf(360.dp, 320.dp, 283.dp)) {
+            val sizes = ControlSizes.forWidth(width)
+            assertTrue("$width: ${sizes.button}", sizes.button < 56.dp)
+            assertTrue("$width: ${sizes.middle(width)}", sizes.middle(width).value >= 96f - 0.01f)
+            assertEquals(
+                width.value,
+                (sizes.edge * 2 + sizes.button * 4 + sizes.gap * 4 + sizes.middle(width)).value,
+                0.01f,
+            )
+        }
     }
 }
