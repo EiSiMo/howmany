@@ -82,10 +82,10 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
@@ -246,9 +246,6 @@ fun Controls(
  * between them keep room.
  */
 data class ControlSizes(val button: Dp, val gap: Dp, val edge: Dp) {
-    /** The width left for the shutter or the count on a screen [width] wide. */
-    fun middle(width: Dp): Dp = width - edge * 2 - button * 4 - gap * 4
-
     companion object {
         /** The sizes for a screen [width] wide. */
         fun forWidth(width: Dp): ControlSizes {
@@ -343,7 +340,7 @@ fun Shutter(
             fontWeight = FontWeight.Bold,
             color = labelColor,
             maxLines = 1,
-            autoSize = fitting(MaterialTheme.typography.titleLarge.fontSize),
+            autoSize = fitting(MaterialTheme.typography.titleLarge),
         )
     }
 }
@@ -516,12 +513,14 @@ fun CountChip(revealed: Int, count: Int, modifier: Modifier = Modifier) {
             fontWeight = FontWeight.SemiBold,
             color = Color.White,
             maxLines = 1,
-            autoSize = fitting(MaterialTheme.typography.displaySmall.fontSize),
+            autoSize = fitting(MaterialTheme.typography.displaySmall),
         )
     }
 }
 
-/** Text on one line at [largest], or smaller if it does not fit. */
+/** Text on one line in [style]'s size, or smaller if it does not fit. */
 @Composable
-private fun fitting(largest: TextUnit) =
-    TextAutoSize.StepBased(with(LocalDensity.current) { SMALLEST_TEXT.toSp() }, largest)
+private fun fitting(style: TextStyle): TextAutoSize {
+    val smallest = with(LocalDensity.current) { SMALLEST_TEXT.toSp() }
+    return remember(smallest, style.fontSize) { TextAutoSize.StepBased(smallest, style.fontSize) }
+}

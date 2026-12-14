@@ -51,12 +51,9 @@ class ControlsTest {
         for (width in listOf(360.dp, 320.dp, 283.dp)) {
             val sizes = ControlSizes.forWidth(width)
             assertTrue("$width: ${sizes.button}", sizes.button < 56.dp)
-            assertTrue("$width: ${sizes.middle(width)}", sizes.middle(width).value >= 96f - 0.01f)
-            assertEquals(
-                width.value,
-                (sizes.edge * 2 + sizes.button * 4 + sizes.gap * 4 + sizes.middle(width)).value,
-                0.01f,
-            )
+            // What the row of controls leaves between its four round buttons.
+            val middle = width - sizes.edge * 2 - sizes.button * 4 - sizes.gap * 4
+            assertTrue("$width: $middle", middle.value >= 96f - 0.01f)
         }
     }
 }
