@@ -1,0 +1,21 @@
+Berapa banyak pipa di tumpukan itu? Berapa butir pil di nampan, orang di kerumunan, koin di meja? Ambil foto, tandai satu objek, dan how many? menghitung semua yang lainnya.
+
+Cara kerjanya
+1. Ambil foto atau pilih dari galeri.
+2. Tarik kotak di sekitar salah satu objek yang ingin kamu hitung.
+3. Ketuk MULAI. how many? menemukan dan menandai setiap objek yang mirip.
+4. Periksa hasilnya: ketuk titik untuk menghapus yang salah, atau ketuk objek untuk menambah yang terlewat. Tarik tepinya untuk menghitung sebagian foto saja.
+
+Hitung apa saja
+how many? tidak dilatih dengan daftar benda yang tetap. Kamu yang menunjukkan apa yang dihitung, jadi aplikasi ini bisa menghitung pipa, papan, sekrup, mur, pil, koin, orang, telur, buah, botol, buku, burung, jendela, ubin, dan masih banyak lagi, bahkan ratusan hingga seribu objek dalam satu foto.
+
+Privasi sejak awal
+Penghitungan berjalan sepenuhnya di ponselmu. Aplikasi ini tidak punya izin internet, jadi fotomu tidak pernah keluar dari perangkat. Tanpa akun, tanpa iklan, tanpa pelacakan.
+
+Gratis dan open source
+how many? adalah perangkat lunak bebas berlisensi MIT. Penghitungannya memakai GeCo2, model penghitungan few-shot karya Jer Pelhan, Alan Lukežič, dan Matej Kristan, yang dijalankan di ponsel dengan ONNX Runtime.
+
+Perlu diketahui
+Penghitungan butuh beberapa detik dan paling akurat jika objek terlihat jelas, tidak terlalu kecil, dan difoto dalam cahaya yang baik. Hasil hitungan adalah titik awal: biasanya cukup beberapa ketukan untuk membetulkannya. how many? membutuhkan ponsel ARM 64-bit dengan Android 12 atau yang lebih baru.
+
+Kode sumber, pertanyaan, dan permintaan fitur: https://github.com/EiSiMo/howmany

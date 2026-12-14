@@ -1,0 +1,21 @@
+O yığında kaç boru var? Tepside kaç hap, kalabalıkta kaç kişi, masada kaç bozuk para? Bir fotoğraf çek, bir nesneyi işaretle, gerisini how many? saysın.
+
+Nasıl çalışır
+1. Fotoğraf çek ya da galeriden birini seç.
+2. Saymak istediğin nesnelerden birinin etrafına çerçeve çiz.
+3. SAY’a dokun. how many? ona benzeyen her nesneyi bulur ve işaretler.
+4. Sonucu kontrol et: yanlış bir noktayı silmek için ona dokun, gözden kaçan bir nesneyi eklemek için nesneye dokun. Fotoğrafın sadece bir kısmını saymak için kenarları sürükle.
+
+Her şeyi say
+how many? sabit bir nesne listesiyle eğitilmedi. Neyi sayacağını sen gösterirsin; bu yüzden boru, tahta, vida, somun, hap, bozuk para, insan, yumurta, meyve, şişe, kitap, kuş, pencere, fayans ve çok daha fazlasında işe yarar, tek fotoğrafta yüzlerce, hatta bin nesne olsa bile.
+
+Gizlilik esastır
+Sayım tamamen telefonunda yapılır. Uygulamanın internet izni yok, yani fotoğrafların cihazdan asla çıkmaz. Hesap yok, reklam yok, takip yok.
+
+Özgür ve açık kaynak
+how many?, MIT lisansı altında özgür bir yazılımdır. Jer Pelhan, Alan Lukežič ve Matej Kristan’ın az örnekli (few-shot) sayım modeli GeCo2 ile sayar ve telefonda ONNX Runtime ile çalışır.
+
+Bilmekte fayda var
+Sayım birkaç saniye sürer ve nesneler net görünür, çok küçük olmadığında ve iyi ışıkta çekildiğinde en iyi sonucu verir. Sonuç bir başlangıç noktasıdır: genellikle birkaç dokunuşla düzelir. how many? için Android 12 veya üzeri yüklü, 64 bit ARM işlemcili bir telefon gerekir.
+
+Kaynak kodu, sorular ve özellik istekleri: https://github.com/EiSiMo/howmany

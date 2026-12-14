@@ -1,0 +1,21 @@
+Chồng ống kia có bao nhiêu cái? Bao nhiêu viên thuốc trên khay, bao nhiêu người trong đám đông, bao nhiêu đồng xu trên bàn? Chụp một tấm ảnh, đánh dấu một vật, và how many? sẽ đếm tất cả những vật còn lại.
+
+Cách hoạt động
+1. Chụp ảnh hoặc chọn một ảnh từ thư viện.
+2. Kéo khung quanh một trong những vật bạn muốn đếm.
+3. Chạm ĐẾM. how many? tìm và đánh dấu mọi vật trông giống nó.
+4. Kiểm tra kết quả: chạm vào một điểm để xóa điểm sai, hoặc chạm vào một vật để thêm vật bị sót. Kéo các cạnh để chỉ đếm một phần ảnh.
+
+Đếm mọi thứ
+how many? không được huấn luyện trên một danh sách cố định. Bạn chỉ cho nó thứ cần đếm, nên nó đếm được ống, tấm ván, ốc vít, đai ốc, viên thuốc, đồng xu, người, trứng, trái cây, chai lọ, sách, chim, cửa sổ, gạch ốp và nhiều thứ khác, kể cả khi một ảnh có hàng trăm hay cả nghìn vật.
+
+Riêng tư ngay từ thiết kế
+Việc đếm diễn ra hoàn toàn trên điện thoại của bạn. Ứng dụng không có quyền truy cập internet, nên ảnh của bạn không bao giờ rời khỏi thiết bị. Không tài khoản, không quảng cáo, không theo dõi.
+
+Miễn phí và mã nguồn mở
+how many? là phần mềm tự do theo giấy phép MIT. Ứng dụng đếm bằng GeCo2, một mô hình đếm few-shot của Jer Pelhan, Alan Lukežič và Matej Kristan, chạy trên điện thoại nhờ ONNX Runtime.
+
+Điều cần biết
+Việc đếm mất vài giây và cho kết quả tốt nhất khi các vật hiện rõ, không quá nhỏ và được chụp trong điều kiện đủ sáng. Kết quả đếm là điểm khởi đầu: thường chỉ cần vài lần chạm là chỉnh xong. how many? cần điện thoại ARM 64-bit chạy Android 12 trở lên.
+
+Mã nguồn, câu hỏi và đề xuất tính năng: https://github.com/EiSiMo/howmany
