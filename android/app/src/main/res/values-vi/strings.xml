@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_title">Bạn muốn đếm gì?</string>
+    <string name="empty_text">Chụp hoặc chọn một ảnh</string>
+    <string name="take_photo">Chụp ảnh</string>
+    <string name="take_photo_with">Chụp ảnh bằng</string>
+    <string name="choose_camera">Chọn ứng dụng máy ảnh</string>
+    <string name="pick_photo">Chọn ảnh</string>
+    <string name="clear">Làm lại</string>
+    <string name="export">Chia sẻ hoặc lưu</string>
+    <string name="save_to_gallery">Lưu vào thư viện</string>
+    <string name="saved">Đã lưu vào thư viện</string>
+    <string name="count">Đếm</string>
+    <string name="go">ĐẾM</string>
+    <string name="counting">Đang đếm…</string>
+    <string name="mark_exemplar">Kéo khung quanh một vật</string>
+    <string name="adjust_crop">Kéo các cạnh để chỉ đếm một phần ảnh</string>
+    <string name="correct">Chạm để xóa hoặc thêm điểm</string>
+    <string name="error_photo_unreadable">Không mở được ảnh này</string>
+    <string name="error_no_camera">Không tìm thấy ứng dụng máy ảnh</string>
+    <string name="error_count_failed">Đếm không thành công, hãy thử lại</string>
+    <string name="error_export_failed">Không xuất được kết quả đếm</string>
+    <string name="copy_count">Sao chép số đếm</string>
+    <string name="copied">Đã sao chép</string>
+    <plurals name="counted_objects">
+        <item quantity="other">%s vật</item>
+    </plurals>
+    <string name="about">Giới thiệu</string>
+    <string name="back">Quay lại</string>
+    <string name="tagline">Đếm vật trong ảnh</string>
+    <string name="version">Phiên bản %s</string>
+    <string name="private_title">Không rời khỏi điện thoại</string>
+    <string name="private_text">Ảnh được phân tích ngay trên điện thoại của bạn. Ứng dụng không có quyền truy cập internet.</string>
+    <string name="tips_title">Để có kết quả tốt hơn</string>
+    <string name="tip_light">Chụp nơi đủ sáng, song song với các vật.</string>
+    <string name="tip_crop">Cắt ảnh theo vùng cần đếm.</string>
+    <string name="tip_correct">Chạm để bỏ điểm sai, chạm để thêm vật bị sót.</string>
+    <string name="credits_title">Dựa trên</string>
+    <string name="credit_geco2">Đếm các vật, của Pelhan, Lukežič và Kristan</string>
+    <string name="credit_sam2">Bộ mã hóa ảnh làm nền cho GeCo2, của Meta</string>
+    <string name="credit_onnxruntime">Chạy mô hình trên điện thoại của bạn, của Microsoft</string>
+    <string name="credit_space_grotesk">Phông chữ của số đếm, của Florian Karsten</string>
+    <string name="contribute_title">Tham gia</string>
+    <string name="source_code">Mã nguồn</string>
+    <string name="source_code_text">Phần mềm tự do trên GitHub</string>
+    <string name="report_problem">Báo lỗi</string>
+    <string name="report_problem_text">Ứng dụng bị lỗi hay muốn có tính năng mới? Hãy mở một issue</string>
+    <string name="contact">Liên hệ</string>
+    <string name="licenses_title">Giấy phép mã nguồn mở</string>
+    <plurals name="licenses_count">
+        <item quantity="other">%d tác phẩm đi kèm ứng dụng</item>
+    </plurals>
+    <string name="footer">how many? là phần mềm tự do theo giấy phép MIT.</string>
+    <string name="error_no_app">Không tìm thấy ứng dụng để mở</string>
+    <string name="crash_title">Ứng dụng đã đóng đột ngột</string>
+    <string name="crash_text">Giúp chúng tôi sửa lỗi bằng cách gửi báo cáo qua email nhé? Báo cáo chứa thông tin kỹ thuật và nhật ký của ứng dụng, không có ảnh.</string>
+    <string name="send_report">Gửi báo cáo</string>
+    <string name="not_now">Để sau</string>
+    <string name="share_diagnostics">Chia sẻ thông tin chẩn đoán</string>
+    <string name="share_diagnostics_text">Gửi nhật ký ứng dụng cho chúng tôi qua email, không kèm ảnh</string>
+    <string name="report_text">Bạn đã làm gì khi sự cố xảy ra?\n\n</string>
+    <string name="error_no_mail_app">Không tìm thấy ứng dụng email</string>
+    <string name="error_report_failed">Không tạo được báo cáo</string>
+</resources>

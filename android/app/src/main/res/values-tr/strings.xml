@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_title">Neyi saymak istiyorsun?</string>
+    <string name="empty_text">Fotoğraf çek ya da seç</string>
+    <string name="take_photo">Fotoğraf çek</string>
+    <string name="take_photo_with">Fotoğrafı şununla çek</string>
+    <string name="choose_camera">Kamera uygulaması seç</string>
+    <string name="pick_photo">Fotoğraf seç</string>
+    <string name="clear">Baştan başla</string>
+    <string name="export">Paylaş veya kaydet</string>
+    <string name="save_to_gallery">Galeriye kaydet</string>
+    <string name="saved">Galeriye kaydedildi</string>
+    <string name="count">Say</string>
+    <string name="go">SAY</string>
+    <string name="counting">Sayılıyor…</string>
+    <string name="mark_exemplar">Bir nesnenin etrafına çerçeve çiz</string>
+    <string name="adjust_crop">Fotoğrafın sadece bir kısmını saymak için kenarları sürükle</string>
+    <string name="correct">Nokta silmek ya da eklemek için dokun</string>
+    <string name="error_photo_unreadable">Bu fotoğraf açılamadı</string>
+    <string name="error_no_camera">Kamera uygulaması bulunamadı</string>
+    <string name="error_count_failed">Sayım başarısız oldu, tekrar dene</string>
+    <string name="error_export_failed">Sayım dışa aktarılamadı</string>
+    <string name="copy_count">Sayıyı kopyala</string>
+    <string name="copied">Kopyalandı</string>
+    <plurals name="counted_objects">
+        <item quantity="one">%s nesne</item>
+        <item quantity="other">%s nesne</item>
+    </plurals>
+    <string name="about">Hakkında</string>
+    <string name="back">Geri</string>
+    <string name="tagline">Fotoğraftaki nesneleri sayar</string>
+    <string name="version">Sürüm %s</string>
+    <string name="private_title">Telefonunda kalır</string>
+    <string name="private_text">Fotoğraflar telefonunda analiz edilir. Uygulamanın internet erişimi yok.</string>
+    <string name="tips_title">Daha iyi sonuçlar için</string>
+    <string name="tip_light">İyi ışıkta, nesnelere paralel çek.</string>
+    <string name="tip_crop">Fotoğrafı sayılacak alana göre kırp.</string>
+    <string name="tip_correct">Yanlış noktalara dokunup sil, eksikleri dokunarak ekle.</string>
+    <string name="credits_title">Altyapı</string>
+    <string name="credit_geco2">Nesneleri sayar; Pelhan, Lukežič ve Kristan</string>
+    <string name="credit_sam2">GeCo2’nin dayandığı görüntü kodlayıcı; Meta</string>
+    <string name="credit_onnxruntime">Modeli telefonunda çalıştırır; Microsoft</string>
+    <string name="credit_space_grotesk">Sayının yazı tipi; Florian Karsten</string>
+    <string name="contribute_title">Katkıda bulun</string>
+    <string name="source_code">Kaynak kodu</string>
+    <string name="source_code_text">GitHub’da özgür yazılım</string>
+    <string name="report_problem">Sorun bildir</string>
+    <string name="report_problem_text">Çökme mi, özellik isteği mi? Issue aç</string>
+    <string name="contact">İletişim</string>
+    <string name="licenses_title">Açık kaynak lisansları</string>
+    <plurals name="licenses_count">
+        <item quantity="one">Uygulamanın içerdiği %d eser</item>
+        <item quantity="other">Uygulamanın içerdiği %d eser</item>
+    </plurals>
+    <string name="footer">how many?, MIT lisansı altında özgür bir yazılımdır.</string>
+    <string name="error_no_app">Bunu açacak uygulama bulunamadı</string>
+    <string name="crash_title">Uygulama beklenmedik şekilde kapandı</string>
+    <string name="crash_text">E-postayla rapor göndererek düzeltmemize yardım eder misin? Rapor teknik ayrıntıları ve uygulamanın günlüğünü içerir, fotoğraf içermez.</string>
+    <string name="send_report">Rapor gönder</string>
+    <string name="not_now">Şimdi değil</string>
+    <string name="share_diagnostics">Tanılama verilerini paylaş</string>
+    <string name="share_diagnostics_text">Uygulamanın günlüğünü e-postayla gönder, fotoğraf olmadan</string>
+    <string name="report_text">Sorun oluştuğunda ne yapıyordun?\n\n</string>
+    <string name="error_no_mail_app">E-posta uygulaması bulunamadı</string>
+    <string name="error_report_failed">Rapor oluşturulamadı</string>
+</resources>

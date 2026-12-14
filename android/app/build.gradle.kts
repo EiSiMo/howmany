@@ -89,7 +89,8 @@ android {
         // ObjectCounter maps the model right out of the APK instead of keeping a second copy.
         noCompress += "onnx"
         generateLocaleConfig = true
-        localeFilters += listOf("en", "de", "es", "fr", "pt", "ru", "b+zh+Hans")
+        localeFilters +=
+            listOf("en", "de", "es", "fr", "pt", "ru", "b+zh+Hans", "ar", "fa", "in", "tr", "vi")
     }
 
     // Leaves out the list of dependencies encrypted for Google, which F-Droid rejects, from the APK

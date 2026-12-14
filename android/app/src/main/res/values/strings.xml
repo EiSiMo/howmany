@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">how many?</string>
+    <!-- The left-to-right mark keeps the question mark after the name in right-to-left text. -->
+    <string name="app_name" translatable="false">how many?\u200E</string>
     <string name="empty_title">What do you want to count?</string>
     <string name="empty_text">Take or pick a photo</string>
     <string name="take_photo">Take photo</string>

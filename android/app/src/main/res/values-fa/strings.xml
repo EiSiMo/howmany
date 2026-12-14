@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="empty_title">چه چیزی را می‌خواهید بشمارید؟</string>
+    <string name="empty_text">عکس بگیرید یا انتخاب کنید</string>
+    <string name="take_photo">گرفتن عکس</string>
+    <string name="take_photo_with">گرفتن عکس با</string>
+    <string name="choose_camera">انتخاب برنامهٔ دوربین</string>
+    <string name="pick_photo">انتخاب عکس</string>
+    <string name="clear">شروع دوباره</string>
+    <string name="export">اشتراک‌گذاری یا ذخیره</string>
+    <string name="save_to_gallery">ذخیره در گالری</string>
+    <string name="saved">در گالری ذخیره شد</string>
+    <string name="count">شمارش</string>
+    <string name="go">بشمار</string>
+    <string name="counting">در حال شمارش…</string>
+    <string name="mark_exemplar">دور یک شیء کادر بکشید</string>
+    <string name="adjust_crop">لبه‌ها را بکشید تا فقط بخشی از عکس شمرده شود</string>
+    <string name="correct">برای حذف یا افزودن نقطه، ضربه بزنید</string>
+    <string name="error_photo_unreadable">این عکس باز نشد</string>
+    <string name="error_no_camera">برنامهٔ دوربینی پیدا نشد</string>
+    <string name="error_count_failed">شمارش انجام نشد، دوباره امتحان کنید</string>
+    <string name="error_export_failed">خروجی گرفتن از شمارش ممکن نشد</string>
+    <string name="copy_count">کپی تعداد</string>
+    <string name="copied">کپی شد</string>
+    <plurals name="counted_objects">
+        <item quantity="one">%s شیء</item>
+        <item quantity="other">%s شیء</item>
+    </plurals>
+    <string name="about">درباره</string>
+    <string name="back">بازگشت</string>
+    <string name="tagline">اشیای داخل عکس را می‌شمارد</string>
+    <string name="version">نسخهٔ %s</string>
+    <string name="private_title">روی گوشی شما می‌ماند</string>
+    <string name="private_text">عکس‌ها روی گوشی خودتان تحلیل می‌شوند. برنامه به اینترنت دسترسی ندارد.</string>
+    <string name="tips_title">برای نتیجهٔ بهتر</string>
+    <string name="tip_light">در نور خوب و روبه‌روی اشیا عکس بگیرید.</string>
+    <string name="tip_crop">عکس را به محدوده‌ای که باید شمرده شود برش دهید.</string>
+    <string name="tip_correct">نقطه‌های اشتباه را با ضربه حذف کنید و جاافتاده‌ها را با ضربه اضافه کنید.</string>
+    <string name="credits_title">ساخته‌شده بر پایهٔ</string>
+    <string name="credit_geco2">اشیا را می‌شمارد، از Pelhan، Lukežič و Kristan</string>
+    <string name="credit_sam2">رمزگذار تصویری که GeCo2 بر آن بنا شده، از Meta</string>
+    <string name="credit_onnxruntime">مدل را روی گوشی شما اجرا می‌کند، از Microsoft</string>
+    <string name="credit_space_grotesk">قلم عدد شمارش، از Florian Karsten</string>
+    <string name="contribute_title">مشارکت کنید</string>
+    <string name="source_code">کد منبع</string>
+    <string name="source_code_text">نرم‌افزار آزاد در GitHub</string>
+    <string name="report_problem">گزارش مشکل</string>
+    <string name="report_problem_text">خرابی یا درخواست قابلیت؟ در GitHub گزارش ثبت کنید</string>
+    <string name="contact">تماس</string>
+    <string name="licenses_title">مجوزهای متن‌باز</string>
+    <plurals name="licenses_count">
+        <item quantity="one">%d اثر همراه برنامه</item>
+        <item quantity="other">%d اثر همراه برنامه</item>
+    </plurals>
+    <string name="footer">how many?\u200E نرم‌افزاری آزاد با مجوز MIT است.</string>
+    <string name="error_no_app">برنامه‌ای برای باز کردن این پیدا نشد</string>
+    <string name="crash_title">برنامه به‌طور غیرمنتظره بسته شد</string>
+    <string name="crash_text">با فرستادن گزارش از طریق ایمیل کمک می‌کنید مشکل را رفع کنیم؟ گزارش شامل جزئیات فنی و لاگ برنامه است، بدون عکس.</string>
+    <string name="send_report">ارسال گزارش</string>
+    <string name="not_now">حالا نه</string>
+    <string name="share_diagnostics">اشتراک‌گذاری اطلاعات عیب‌یابی</string>
+    <string name="share_diagnostics_text">لاگ برنامه را با ایمیل برای ما بفرستید، بدون عکس</string>
+    <string name="report_text">وقتی مشکل پیش آمد، چه کار می‌کردید؟\n\n</string>
+    <string name="error_no_mail_app">برنامهٔ ایمیلی پیدا نشد</string>
+    <string name="error_report_failed">ساختن گزارش ممکن نشد</string>
+</resources>
