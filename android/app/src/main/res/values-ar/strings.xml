@@ -24,8 +24,8 @@
     <string name="copied">تم النسخ</string>
     <plurals name="counted_objects">
         <item quantity="zero">%s عنصر</item>
-        <item quantity="one">%s عنصر</item>
-        <item quantity="two">%s عنصران</item>
+        <item quantity="one">عنصر واحد</item>
+        <item quantity="two">عنصران</item>
         <item quantity="few">%s عناصر</item>
         <item quantity="many">%s عنصرًا</item>
         <item quantity="other">%s عنصر</item>
@@ -35,7 +35,7 @@
     <string name="tagline">يعدّ العناصر في الصور</string>
     <string name="version">الإصدار %s</string>
     <string name="private_title">يبقى على هاتفك</string>
-    <string name="private_text">تُحلَّل الصور على هاتفك. لا يملك التطبيق اتصالًا بالإنترنت.</string>
+    <string name="private_text">تُحلَّل الصور على هاتفك. لا يملك التطبيق إذنًا بالوصول إلى الإنترنت.</string>
     <string name="tips_title">لنتائج أفضل</string>
     <string name="tip_light">صوّر في إضاءة جيدة وبشكل موازٍ للعناصر.</string>
     <string name="tip_crop">اقتصّ الصورة على المنطقة المراد عدّها.</string>
@@ -54,8 +54,8 @@
     <string name="licenses_title">تراخيص البرمجيات المفتوحة المصدر</string>
     <plurals name="licenses_count">
         <item quantity="zero">%d مكوّن مضمَّن في التطبيق</item>
-        <item quantity="one">%d مكوّن مضمَّن في التطبيق</item>
-        <item quantity="two">%d مكوّنان مضمَّنان في التطبيق</item>
+        <item quantity="one">مكوّن واحد مضمَّن في التطبيق</item>
+        <item quantity="two">مكوّنان مضمَّنان في التطبيق</item>
         <item quantity="few">%d مكوّنات مضمَّنة في التطبيق</item>
         <item quantity="many">%d مكوّنًا مضمَّنًا في التطبيق</item>
         <item quantity="other">%d مكوّن مضمَّن في التطبيق</item>

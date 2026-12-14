@@ -11,9 +11,9 @@
     <string name="save_to_gallery">Simpan ke galeri</string>
     <string name="saved">Tersimpan di galeri</string>
     <string name="count">Hitung</string>
-    <string name="go">MULAI</string>
+    <string name="go">AYO</string>
     <string name="counting">Menghitung…</string>
-    <string name="mark_exemplar">Tarik kotak di sekitar satu objek</string>
+    <string name="mark_exemplar">Gambar kotak di sekitar satu objek</string>
     <string name="adjust_crop">Tarik tepinya untuk menghitung sebagian foto saja</string>
     <string name="correct">Ketuk untuk menghapus atau menambah titik</string>
     <string name="error_photo_unreadable">Foto ini tidak bisa dibuka</string>
@@ -32,7 +32,7 @@
     <string name="private_title">Tetap di ponselmu</string>
     <string name="private_text">Foto dianalisis di ponselmu. Aplikasi ini tidak punya akses internet.</string>
     <string name="tips_title">Agar hasilnya lebih baik</string>
-    <string name="tip_light">Potret dalam cahaya yang baik, sejajar dengan objek.</string>
+    <string name="tip_light">Foto di tempat yang terang, sejajar dengan objek.</string>
     <string name="tip_crop">Pangkas foto ke area yang ingin dihitung.</string>
     <string name="tip_correct">Ketuk titik yang salah untuk menghapusnya, ketuk untuk menambah yang terlewat.</string>
     <string name="credits_title">Dibangun dengan</string>
@@ -52,7 +52,7 @@
     </plurals>
     <string name="footer">how many? adalah perangkat lunak bebas berlisensi MIT.</string>
     <string name="error_no_app">Tidak ada aplikasi untuk membuka ini</string>
-    <string name="crash_title">Aplikasi tertutup tiba-tiba</string>
+    <string name="crash_title">Aplikasi tiba-tiba tertutup</string>
     <string name="crash_text">Bantu kami memperbaikinya dengan mengirim laporan lewat email? Isinya detail teknis dan log aplikasi, tanpa foto.</string>
     <string name="send_report">Kirim laporan</string>
     <string name="not_now">Nanti saja</string>

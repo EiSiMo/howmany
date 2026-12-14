@@ -3,6 +3,7 @@ package run.moritz.howmany
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -68,10 +69,10 @@ fun EmptyFrame(
                 textAlign = TextAlign.Center,
                 modifier =
                     with(density) {
-                            Modifier.padding(
-                                start = margin.left.toDp(),
+                            Modifier.absolutePadding(
+                                left = margin.left.toDp(),
                                 top = margin.top.toDp(),
-                                end = margin.right.toDp(),
+                                right = margin.right.toDp(),
                                 bottom = margin.bottom.toDp(),
                             )
                         }

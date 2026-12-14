@@ -3,7 +3,7 @@
     <string name="empty_title">Neyi saymak istiyorsun?</string>
     <string name="empty_text">Fotoğraf çek ya da seç</string>
     <string name="take_photo">Fotoğraf çek</string>
-    <string name="take_photo_with">Fotoğrafı şununla çek</string>
+    <string name="take_photo_with">Şununla fotoğraf çek</string>
     <string name="choose_camera">Kamera uygulaması seç</string>
     <string name="pick_photo">Fotoğraf seç</string>
     <string name="clear">Baştan başla</string>
@@ -52,14 +52,14 @@
         <item quantity="one">Uygulamanın içerdiği %d eser</item>
         <item quantity="other">Uygulamanın içerdiği %d eser</item>
     </plurals>
-    <string name="footer">how many?, MIT lisansı altında özgür bir yazılımdır.</string>
+    <string name="footer">how many? MIT lisansı altında özgür bir yazılımdır.</string>
     <string name="error_no_app">Bunu açacak uygulama bulunamadı</string>
     <string name="crash_title">Uygulama beklenmedik şekilde kapandı</string>
     <string name="crash_text">E-postayla rapor göndererek düzeltmemize yardım eder misin? Rapor teknik ayrıntıları ve uygulamanın günlüğünü içerir, fotoğraf içermez.</string>
     <string name="send_report">Rapor gönder</string>
     <string name="not_now">Şimdi değil</string>
     <string name="share_diagnostics">Tanılama verilerini paylaş</string>
-    <string name="share_diagnostics_text">Uygulamanın günlüğünü e-postayla gönder, fotoğraf olmadan</string>
+    <string name="share_diagnostics_text">Uygulamanın günlüğünü bize e-postayla gönder, fotoğraf olmadan</string>
     <string name="report_text">Sorun oluştuğunda ne yapıyordun?\n\n</string>
     <string name="error_no_mail_app">E-posta uygulaması bulunamadı</string>
     <string name="error_report_failed">Rapor oluşturulamadı</string>

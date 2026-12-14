@@ -13,7 +13,7 @@ Gizlilik esastır
 Sayım tamamen telefonunda yapılır. Uygulamanın internet izni yok, yani fotoğrafların cihazdan asla çıkmaz. Hesap yok, reklam yok, takip yok.
 
 Özgür ve açık kaynak
-how many?, MIT lisansı altında özgür bir yazılımdır. Jer Pelhan, Alan Lukežič ve Matej Kristan’ın az örnekli (few-shot) sayım modeli GeCo2 ile sayar ve telefonda ONNX Runtime ile çalışır.
+how many? MIT lisansı altında özgür bir yazılımdır. Jer Pelhan, Alan Lukežič ve Matej Kristan’ın az örnekli (few-shot) sayım modeli GeCo2 ile sayar ve telefonda ONNX Runtime ile çalışır.
 
 Bilmekte fayda var
 Sayım birkaç saniye sürer ve nesneler net görünür, çok küçük olmadığında ve iyi ışıkta çekildiğinde en iyi sonucu verir. Sonuç bir başlangıç noktasıdır: genellikle birkaç dokunuşla düzelir. how many? için Android 12 veya üzeri yüklü, 64 bit ARM işlemcili bir telefon gerekir.

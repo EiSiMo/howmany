@@ -55,6 +55,7 @@
         <item quantity="one">%d work the app bundles</item>
         <item quantity="other">%d works the app bundles</item>
     </plurals>
+    <!-- Right-to-left translations follow "how many?" with \u200E, like app_name. -->
     <string name="footer">how many? is free software under the MIT license.</string>
     <string name="error_no_app">No app found to open this</string>
     <string name="crash_title">The app closed unexpectedly</string>

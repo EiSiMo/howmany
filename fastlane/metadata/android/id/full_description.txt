@@ -2,8 +2,8 @@ Berapa banyak pipa di tumpukan itu? Berapa butir pil di nampan, orang di kerumun
 
 Cara kerjanya
 1. Ambil foto atau pilih dari galeri.
-2. Tarik kotak di sekitar salah satu objek yang ingin kamu hitung.
-3. Ketuk MULAI. how many? menemukan dan menandai setiap objek yang mirip.
+2. Gambar kotak di sekitar salah satu objek yang ingin kamu hitung.
+3. Ketuk AYO. how many? menemukan dan menandai setiap objek yang mirip.
 4. Periksa hasilnya: ketuk titik untuk menghapus yang salah, atau ketuk objek untuk menambah yang terlewat. Tarik tepinya untuk menghitung sebagian foto saja.
 
 Hitung apa saja

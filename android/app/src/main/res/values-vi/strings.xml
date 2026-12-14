@@ -36,10 +36,10 @@
     <string name="tip_crop">Cắt ảnh theo vùng cần đếm.</string>
     <string name="tip_correct">Chạm để bỏ điểm sai, chạm để thêm vật bị sót.</string>
     <string name="credits_title">Dựa trên</string>
-    <string name="credit_geco2">Đếm các vật, của Pelhan, Lukežič và Kristan</string>
-    <string name="credit_sam2">Bộ mã hóa ảnh làm nền cho GeCo2, của Meta</string>
-    <string name="credit_onnxruntime">Chạy mô hình trên điện thoại của bạn, của Microsoft</string>
-    <string name="credit_space_grotesk">Phông chữ của số đếm, của Florian Karsten</string>
+    <string name="credit_geco2">Đếm các vật, do Pelhan, Lukežič và Kristan phát triển</string>
+    <string name="credit_sam2">Bộ mã hóa ảnh làm nền cho GeCo2, do Meta phát triển</string>
+    <string name="credit_onnxruntime">Chạy mô hình trên điện thoại của bạn, do Microsoft phát triển</string>
+    <string name="credit_space_grotesk">Phông chữ cho số đếm, do Florian Karsten thiết kế</string>
     <string name="contribute_title">Tham gia</string>
     <string name="source_code">Mã nguồn</string>
     <string name="source_code_text">Phần mềm tự do trên GitHub</string>
