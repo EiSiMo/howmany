@@ -137,6 +137,7 @@ object Diagnostics {
         return "App holds ${megabytes("VmRSS")} MB (peak ${megabytes("VmHWM")} MB), phone has " +
             "%.1f of %.1f GB available, killing apps below %.1f GB"
                 .format(
+                    Locale.ROOT,
                     phone.availMem / BYTES_PER_GB,
                     phone.totalMem / BYTES_PER_GB,
                     phone.threshold / BYTES_PER_GB,
@@ -170,7 +171,7 @@ object Diagnostics {
         )
         appendLine(
             "Memory: %.1f GB, %.1f GB available"
-                .format(memory.totalMem / BYTES_PER_GB, memory.availMem / BYTES_PER_GB)
+                .format(Locale.ROOT, memory.totalMem / BYTES_PER_GB, memory.availMem / BYTES_PER_GB)
         )
         appendLine(power(context))
         appendLine("Languages: ${Resources.getSystem().configuration.locales.toLanguageTags()}")
