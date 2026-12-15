@@ -1,0 +1,3 @@
+- how many? kini tersedia dalam bahasa Arab, Persia, Indonesia, Turki, dan Vietnam. Dalam bahasa Arab dan Persia, tampilan aplikasi dibaca dari kanan ke kiri.
+- Angka hitungan tidak lagi terpotong di layar sempit atau saat ukuran tampilan dan font diperbesar.
+- Laporan kini selalu memakai angka Latin (0–9), apa pun bahasanya.

@@ -1,0 +1,3 @@
+- O how many? agora fala árabe, persa, indonésio, turco e vietnamita. Em árabe e persa, o app é lido da direita para a esquerda.
+- A contagem não é mais cortada em telas estreitas nem com tamanhos grandes de tela ou de fonte.
+- Os relatórios escrevem os números com algarismos ocidentais em todos os idiomas.

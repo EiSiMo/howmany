@@ -1,0 +1,3 @@
+- how many? ahora habla árabe, persa, indonesio, turco y vietnamita. En árabe y persa, la app se lee de derecha a izquierda.
+- El número ya no se corta en pantallas estrechas ni con tamaños grandes de pantalla o de letra.
+- Los informes escriben los números con cifras occidentales en todos los idiomas.

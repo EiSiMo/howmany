@@ -1,0 +1,3 @@
+- how many? giờ đã có tiếng Ả Rập, tiếng Ba Tư, tiếng Indonesia, tiếng Thổ Nhĩ Kỳ và tiếng Việt. Với tiếng Ả Rập và tiếng Ba Tư, ứng dụng hiển thị từ phải sang trái.
+- Số đếm không còn bị cắt mất trên màn hình hẹp hoặc khi phóng to kích thước hiển thị và cỡ chữ.
+- Báo cáo luôn ghi số bằng chữ số phương Tây (0–9) ở mọi ngôn ngữ.

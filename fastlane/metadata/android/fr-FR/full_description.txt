@@ -1,0 +1,21 @@
+Combien de tuyaux dans cette pile ? Combien de comprimés sur le plateau, de personnes dans la foule, de pièces sur la table ? Prends une photo, marque un objet, et how many? compte tous les autres.
+
+Comment ça marche
+1. Prends une photo ou choisis-en une dans ta galerie.
+2. Trace un cadre autour d’un des objets que tu veux compter.
+3. Touche GO. how many? trouve et marque chaque objet qui lui ressemble.
+4. Vérifie le résultat : touche un point pour retirer une erreur, ou touche un objet pour ajouter un oubli. Tire les bords pour ne compter qu’une partie de la photo.
+
+Compte tout
+how many? n’est pas entraîné sur une liste fixe d’objets. C’est toi qui lui montres quoi compter : il fonctionne donc avec des tuyaux, des planches, des vis, des écrous, des comprimés, des pièces, des personnes, des œufs, des fruits, des bouteilles, des livres, des oiseaux, des fenêtres, des carreaux et bien plus, même avec des centaines voire un millier d’objets sur une seule photo.
+
+Privé par conception
+Le comptage se fait entièrement sur ton téléphone. L’appli n’a pas accès à Internet, tes photos ne quittent donc jamais l’appareil. Pas de compte, pas de pub, pas de pistage.
+
+Libre et gratuit
+how many? est un logiciel libre sous licence MIT. Il compte avec GeCo2, un modèle de comptage few-shot de Jer Pelhan, Alan Lukežič et Matej Kristan, exécuté sur le téléphone avec ONNX Runtime.
+
+Bon à savoir
+Le comptage prend quelques secondes et donne les meilleurs résultats quand les objets sont bien visibles, pas trop petits et photographiés sous une bonne lumière. Le résultat est un point de départ : quelques touches suffisent en général à le corriger. how many? nécessite un téléphone ARM 64 bits sous Android 12 ou plus récent.
+
+Code source, questions et suggestions : https://github.com/EiSiMo/howmany
