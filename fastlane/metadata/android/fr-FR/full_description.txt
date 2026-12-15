@@ -16,6 +16,6 @@ Libre et gratuit
 how many? est un logiciel libre sous licence MIT. Il compte avec GeCo2, un modèle de comptage few-shot de Jer Pelhan, Alan Lukežič et Matej Kristan, exécuté sur le téléphone avec ONNX Runtime.
 
 Bon à savoir
-Le comptage prend quelques secondes et donne les meilleurs résultats quand les objets sont bien visibles, pas trop petits et photographiés sous une bonne lumière. Le résultat est un point de départ : quelques touches suffisent en général à le corriger. how many? nécessite un téléphone ARM 64 bits sous Android 12 ou plus récent.
+Le comptage prend quelques secondes et donne les meilleurs résultats quand les objets sont bien visibles, pas trop petits et photographiés sous une bonne lumière. Le résultat est un point de départ : quelques touches suffisent en général à le corriger. how many? nécessite un téléphone ARM 64 bits sous Android 9 ou plus récent.
 
 Code source, questions et suggestions : https://github.com/EiSiMo/howmany

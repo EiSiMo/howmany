@@ -16,6 +16,6 @@ how many? 并不局限于事先训练好的固定类别。要数什么由你来�
 how many? 是采用 MIT 许可的自由软件。它使用 GeCo2 计数，这是由 Jer Pelhan、Alan Lukežič 和 Matej Kristan 开发的小样本（few-shot）计数模型，借助 ONNX Runtime 在手机上运行。
 
 须知
-计数只需几秒钟。物体清晰可见、不太小、光线充足时，效果最好。计数结果是一个起点：通常点按几下就能修正。how many? 需要搭载 Android 12 或更高版本的 64 位 ARM 手机。
+计数只需几秒钟。物体清晰可见、不太小、光线充足时，效果最好。计数结果是一个起点：通常点按几下就能修正。how many? 需要搭载 Android 9 或更高版本的 64 位 ARM 手机。
 
 源代码、问题反馈和功能建议：https://github.com/EiSiMo/howmany

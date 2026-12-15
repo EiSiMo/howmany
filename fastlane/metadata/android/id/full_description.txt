@@ -16,6 +16,6 @@ Gratis dan open source
 how many? adalah perangkat lunak bebas berlisensi MIT. Penghitungannya memakai GeCo2, model penghitungan few-shot karya Jer Pelhan, Alan Lukežič, dan Matej Kristan, yang dijalankan di ponsel dengan ONNX Runtime.
 
 Perlu diketahui
-Penghitungan butuh beberapa detik dan paling akurat jika objek terlihat jelas, tidak terlalu kecil, dan difoto dalam cahaya yang baik. Hasil hitungan adalah titik awal: biasanya cukup beberapa ketukan untuk membetulkannya. how many? membutuhkan ponsel ARM 64-bit dengan Android 12 atau yang lebih baru.
+Penghitungan butuh beberapa detik dan paling akurat jika objek terlihat jelas, tidak terlalu kecil, dan difoto dalam cahaya yang baik. Hasil hitungan adalah titik awal: biasanya cukup beberapa ketukan untuk membetulkannya. how many? membutuhkan ponsel ARM 64-bit dengan Android 9 atau yang lebih baru.
 
 Kode sumber, pertanyaan, dan permintaan fitur: https://github.com/EiSiMo/howmany

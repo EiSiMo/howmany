@@ -16,6 +16,6 @@ Kostenlos und Open Source
 how many? ist freie Software unter der MIT-Lizenz. Es zählt mit GeCo2, einem Few-Shot-Zählmodell von Jer Pelhan, Alan Lukežič und Matej Kristan, das mit ONNX Runtime direkt auf dem Handy läuft.
 
 Gut zu wissen
-Das Zählen dauert ein paar Sekunden und klappt am besten, wenn die Objekte gut sichtbar, nicht zu klein und bei gutem Licht fotografiert sind. Das Ergebnis ist ein Ausgangspunkt: Meist genügen ein paar Tipper, um es zu korrigieren. how many? braucht ein 64-Bit-ARM-Handy mit Android 12 oder neuer.
+Das Zählen dauert ein paar Sekunden und klappt am besten, wenn die Objekte gut sichtbar, nicht zu klein und bei gutem Licht fotografiert sind. Das Ergebnis ist ein Ausgangspunkt: Meist genügen ein paar Tipper, um es zu korrigieren. how many? braucht ein 64-Bit-ARM-Handy mit Android 9 oder neuer.
 
 Quellcode, Fragen und Feature-Wünsche: https://github.com/EiSiMo/howmany

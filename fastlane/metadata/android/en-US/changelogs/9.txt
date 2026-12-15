@@ -1,3 +1,4 @@
+- how many? now also runs on Android 9, 10 and 11.
 - how many? now speaks Arabic, Persian, Indonesian, Turkish and Vietnamese. In Arabic and Persian the app reads right to left.
 - The count no longer gets cut off on narrow screens or with large display and font sizes.
 - Reports write numbers in Western digits in every language.

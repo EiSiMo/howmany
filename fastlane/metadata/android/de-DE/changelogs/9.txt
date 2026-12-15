@@ -1,3 +1,4 @@
+- how many? läuft jetzt auch auf Android 9, 10 und 11.
 - how many? spricht jetzt Arabisch, Persisch, Indonesisch, Türkisch und Vietnamesisch. Auf Arabisch und Persisch liest sich die App von rechts nach links.
 - Die Anzahl wird auf schmalen Bildschirmen und bei großer Anzeige- und Schriftgröße nicht mehr abgeschnitten.
 - Berichte schreiben Zahlen in jeder Sprache mit westlichen Ziffern.

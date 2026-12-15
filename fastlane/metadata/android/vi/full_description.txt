@@ -16,6 +16,6 @@ Miễn phí và mã nguồn mở
 how many? là phần mềm tự do theo giấy phép MIT. Ứng dụng đếm bằng GeCo2, một mô hình đếm few-shot của Jer Pelhan, Alan Lukežič và Matej Kristan, chạy trên điện thoại nhờ ONNX Runtime.
 
 Điều cần biết
-Việc đếm mất vài giây và cho kết quả tốt nhất khi các vật hiện rõ, không quá nhỏ và được chụp trong điều kiện đủ sáng. Kết quả đếm là điểm khởi đầu: thường chỉ cần vài lần chạm là chỉnh xong. how many? cần điện thoại ARM 64-bit chạy Android 12 trở lên.
+Việc đếm mất vài giây và cho kết quả tốt nhất khi các vật hiện rõ, không quá nhỏ và được chụp trong điều kiện đủ sáng. Kết quả đếm là điểm khởi đầu: thường chỉ cần vài lần chạm là chỉnh xong. how many? cần điện thoại ARM 64-bit chạy Android 9 trở lên.
 
 Mã nguồn, câu hỏi và đề xuất tính năng: https://github.com/EiSiMo/howmany

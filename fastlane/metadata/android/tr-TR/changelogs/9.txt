@@ -1,3 +1,4 @@
+- how many? artık Android 9, 10 ve 11'de de çalışıyor.
 - how many? artık Arapça, Farsça, Endonezce, Türkçe ve Vietnamca konuşuyor. Arapça ve Farsçada uygulama sağdan sola okunuyor.
 - Sayı artık dar ekranlarda ya da büyük ekran ve yazı tipi boyutlarında kesilmiyor.
 - Raporlar sayıları her dilde Batı rakamlarıyla (0–9) yazıyor.
