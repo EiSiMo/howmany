@@ -13,6 +13,7 @@ import android.os.Process
 import android.os.SystemClock
 import android.util.Log
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.core.content.FileProvider
 import androidx.core.content.edit
 import androidx.core.net.toUri
@@ -42,7 +43,8 @@ private const val BYTES_PER_GB = 1e9
  * The app ending abnormally in the foreground, as Android recorded it: a crash in Java or native
  * code, not responding, or killed for lack of memory while in use.
  */
-class Crash internal constructor(internal val info: ApplicationExitInfo)
+class Crash
+internal constructor(internal val info: ApplicationExitInfo, internal val timestamp: Long)
 
 /** How the app's process ended, as far as it tells whether that was a crash. */
 internal data class ProcessExit(val timestamp: Long, val reason: Int, val importance: Int)
@@ -55,10 +57,16 @@ internal data class ProcessExit(val timestamp: Long, val reason: Int, val import
  */
 object Diagnostics {
     /**
-     * Keeps the app's log, and records Java crashes, as Android keeps only native traces, for the
-     * next start; call once as the app starts.
+     * Keeps the app's log, has Android tell the app version with how the app ends (from Android 11,
+     * which tells how it ended), and records Java crashes, as Android keeps only native traces, for
+     * the next start; call once as the app starts.
      */
     fun install(context: Context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            context
+                .getSystemService(ActivityManager::class.java)
+                .setProcessStateSummary(versionSummary())
+        }
         val preferences = preferences(context)
         // Crashes before the first start with diagnostics are none of the user's concern.
         if (!preferences.contains(SEEN_UNTIL)) {
@@ -70,7 +78,8 @@ object Diagnostics {
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             try {
                 file.writeText(
-                    "${Instant.now()} on thread ${thread.name}\n${error.stackTraceToString()}"
+                    "${Instant.now()} in ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) " +
+                        "on thread ${thread.name}\n${error.stackTraceToString()}"
                 )
             } catch (e: Exception) {
                 Log.e(TAG, "Cannot record the crash", e)
@@ -81,20 +90,21 @@ object Diagnostics {
 
     /**
      * The app's last crash, unless the user has already been asked about it; blocks, so call it in
-     * the background.
+     * the background. Always null before Android 11, which does not record how apps ended.
      */
     fun unseenCrash(context: Context): Crash? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
         val seenUntil = preferences(context).getLong(SEEN_UNTIL, Long.MAX_VALUE)
         val exits = exits(context)
         val crash =
             lastCrash(exits.map { ProcessExit(it.timestamp, it.reason, it.importance) }, seenUntil)
                 ?: return null
-        return Crash(exits.first { it.timestamp == crash.timestamp })
+        return Crash(exits.first { it.timestamp == crash.timestamp }, crash.timestamp)
     }
 
     /** Remembers that the user has been asked about [crash] and all before it. */
     fun seen(context: Context, crash: Crash) =
-        preferences(context).edit { putLong(SEEN_UNTIL, crash.info.timestamp) }
+        preferences(context).edit { putLong(SEEN_UNTIL, crash.timestamp) }
 
     /**
      * Opens the mail app with a report, about [crash] if given, to send us. Tells the user if that
@@ -147,12 +157,17 @@ object Diagnostics {
 
     /**
      * The phone's battery saver and how hot it runs, for the log: what tells whether counting is
-     * slow because Android slows the phone down.
+     * slow because Android slows the phone down. Android tells how hot it runs from Android 10.
      */
     fun power(context: Context): String {
         val power = context.getSystemService(PowerManager::class.java)
-        return "Battery saver ${if (power.isPowerSaveMode) "on" else "off"}, " +
-            "thermal status ${thermalName(power.currentThermalStatus)}"
+        val thermal =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                thermalName(power.currentThermalStatus)
+            } else {
+                "unknown before Android 10"
+            }
+        return "Battery saver ${if (power.isPowerSaveMode) "on" else "off"}, thermal status $thermal"
     }
 
     /** The report about [crash], or about how the app runs if null, as plain text. */
@@ -167,7 +182,9 @@ object Diagnostics {
         )
         appendLine(
             "${Build.MANUFACTURER} ${Build.MODEL} (${Build.DEVICE}), Android " +
-                "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ${Build.SOC_MODEL}"
+                "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), " +
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Build.SOC_MODEL
+                else Build.HARDWARE
         )
         appendLine(
             "Memory: %.1f GB, %.1f GB available"
@@ -176,7 +193,8 @@ object Diagnostics {
         appendLine(power(context))
         appendLine("Languages: ${Resources.getSystem().configuration.locales.toLanguageTags()}")
         appendLine("Created ${Instant.now()}")
-        if (crash != null) {
+        // Crashes exist only from Android 11 on, see unseenCrash.
+        if (crash != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             section("Crash")
             appendLine(describe(crash.info))
             // A native crash's trace is a binary tombstone; its text is in the log, from DEBUG.
@@ -189,8 +207,10 @@ object Diagnostics {
             section("Last Java crash")
             append(javaCrash.readText())
         }
-        section("Recent exits")
-        exits(context).take(EXITS_SHOWN).forEach { appendLine(describe(it)) }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            section("Recent exits")
+            exits(context).take(EXITS_SHOWN).forEach { appendLine(describe(it)) }
+        }
         section("Log")
         append(log(context))
     }
@@ -201,13 +221,17 @@ object Diagnostics {
         context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
 
     /** How the app's processes ended recently, newest first. */
+    @RequiresApi(Build.VERSION_CODES.R)
     private fun exits(context: Context): List<ApplicationExitInfo> =
         context
             .getSystemService(ActivityManager::class.java)
             .getHistoricalProcessExitReasons(null, 0, 0)
 
+    /** How [exit] ended, with the app version it ran, which an update since may have changed. */
+    @RequiresApi(Build.VERSION_CODES.R)
     private fun describe(exit: ApplicationExitInfo) =
-        "${Instant.ofEpochMilli(exit.timestamp)} ${reasonName(exit.reason)} " +
+        "${Instant.ofEpochMilli(exit.timestamp)} ${exitVersion(exit.processStateSummary)} " +
+            "${reasonName(exit.reason)} " +
             "(importance ${exit.importance}, pss ${exit.pss} kB, rss ${exit.rss} kB): " +
             "${exit.description}"
 
@@ -314,6 +338,17 @@ private fun thermalName(status: Int) =
         PowerManager.THERMAL_STATUS_SHUTDOWN -> "shutdown"
         else -> "status $status"
     }
+
+/** The app version, for Android to keep with the app's process and tell with how it ended. */
+internal fun versionSummary(): ByteArray =
+    "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})".encodeToByteArray()
+
+/**
+ * The app version a process ran, from the [summary] it kept; processes of 0.4.0 and before kept
+ * none.
+ */
+internal fun exitVersion(summary: ByteArray?): String =
+    summary?.decodeToString() ?: "unknown version"
 
 private fun reasonName(reason: Int) =
     when (reason) {
