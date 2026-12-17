@@ -37,12 +37,17 @@ class PointSizeTest {
 
     @Test
     fun `numbers that fit their dot keep their size`() {
-        assertEquals(1f, numberScale(numberHeight = 20f, radius = 10f), 1e-4f)
-        assertEquals(1f, numberScale(numberHeight = 12f, radius = 10f), 1e-4f)
+        assertEquals(1f, numberScale(numberWidth = 12f, numberHeight = 20f, radius = 10f), 1e-4f)
+        assertEquals(1f, numberScale(numberWidth = 12f, numberHeight = 12f, radius = 10f), 1e-4f)
     }
 
     @Test
     fun `numbers too tall for their dot shrink to fit it`() {
-        assertEquals(0.5f, numberScale(numberHeight = 20f, radius = 5f), 1e-4f)
+        assertEquals(0.5f, numberScale(numberWidth = 8f, numberHeight = 20f, radius = 5f), 1e-4f)
+    }
+
+    @Test
+    fun `numbers too wide for their dot shrink to fit it`() {
+        assertEquals(0.4f, numberScale(numberWidth = 25f, numberHeight = 12f, radius = 5f), 1e-4f)
     }
 }

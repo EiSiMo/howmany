@@ -60,8 +60,8 @@ private val GALLERY_FOLDER = "${Environment.DIRECTORY_PICTURES}/how many"
 /**
  * Exports a counted photo: the crop with its numbered points, the uncertain ones highlighted, as
  * the app shows them. Opens the system's share sheet with it and the count as its text, which
- * messengers put below the image, which from Android 14 on also offers to save it to the gallery
- * (see [saveExport]). If it cannot be exported, [onFailed] is called.
+ * messengers put below the image. From Android 14 on, the sheet also offers to save it to the
+ * gallery (see [saveExport]). If it cannot be exported, [onFailed] is called.
  */
 @Composable
 fun rememberExport(onFailed: () -> Unit): (CountState) -> Unit {
@@ -183,8 +183,9 @@ private fun shareSheet(context: Context, text: String): Intent {
             .putExtra(Intent.EXTRA_STREAM, uri)
             .putExtra(Intent.EXTRA_TEXT, text)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    // The clip lets the share sheet show the image as a preview.
-    send.clipData = ClipData.newRawUri(null, uri)
+    // The clip lets the share sheet show the image as a preview, and carries the text along for
+    // apps that read the clip rather than the extras.
+    send.clipData = ClipData(null, arrayOf(MIME_TYPE), ClipData.Item(text, null, null, uri))
     val chooser = Intent.createChooser(send, null)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
         val save =

@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.util.Locale
+import kotlin.math.max
 import kotlin.math.min
 import run.moritz.howmany.counting.Box as ImageBox
 
@@ -182,19 +183,23 @@ fun DrawScope.drawPoint(
 ) {
     drawCircle(color.copy(alpha = POINT_ALPHA), radius, center)
     drawCircle(POINT_OUTLINE_COLOR, radius, center, style = Stroke(POINT_OUTLINE.toPx()))
-    val numberScale = numberScale(number.size.height.toFloat(), radius)
-    if (numberScale == 1f || shrinkNumberToFit) {
-        scale(numberScale, pivot = center) {
-            drawText(
-                number,
-                topLeft = center - Offset(number.size.width / 2f, number.size.height / 2f),
-            )
+    val topLeft = center - Offset(number.size.width / 2f, number.size.height / 2f)
+    if (shrinkNumberToFit) {
+        val size = number.size
+        scale(numberScale(size.width.toFloat(), size.height.toFloat(), radius), pivot = center) {
+            drawText(number, topLeft = topLeft)
         }
+    } else if (number.size.height <= 2 * radius) {
+        drawText(number, topLeft = topLeft)
     }
 }
 
-/** How much a number [numberHeight] tall shrinks to fit in a dot of [radius]: at most to 1. */
-fun numberScale(numberHeight: Float, radius: Float): Float = min(1f, 2 * radius / numberHeight)
+/**
+ * How much a number [numberWidth] wide and [numberHeight] tall shrinks to fit in a dot of [radius],
+ * by its longer side, so long numbers stay off their neighbours: 1 if it fits.
+ */
+fun numberScale(numberWidth: Float, numberHeight: Float, radius: Float): Float =
+    min(1f, 2 * radius / max(numberWidth, numberHeight))
 
 /**
  * The points' numbers as [drawPoint] draws them, in the user's locale, each measured only once
