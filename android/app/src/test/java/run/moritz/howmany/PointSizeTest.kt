@@ -34,4 +34,15 @@ class PointSizeTest {
     fun `points without an exemplar keep their full size`() {
         assertEquals(20f, density.pointRadius(null, scale = 0.1f), 1e-4f)
     }
+
+    @Test
+    fun `numbers that fit their dot keep their size`() {
+        assertEquals(1f, numberScale(numberHeight = 20f, radius = 10f), 1e-4f)
+        assertEquals(1f, numberScale(numberHeight = 12f, radius = 10f), 1e-4f)
+    }
+
+    @Test
+    fun `numbers too tall for their dot shrink to fit it`() {
+        assertEquals(0.5f, numberScale(numberHeight = 20f, radius = 5f), 1e-4f)
+    }
 }

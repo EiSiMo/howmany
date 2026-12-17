@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.drawable.Icon
+import android.icu.text.NumberFormat
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
@@ -58,8 +59,9 @@ private val GALLERY_FOLDER = "${Environment.DIRECTORY_PICTURES}/how many"
 
 /**
  * Exports a counted photo: the crop with its numbered points, the uncertain ones highlighted, as
- * the app shows them. Opens the system's share sheet with it, which from Android 14 on also offers
- * to save it to the gallery (see [saveExport]). If it cannot be exported, [onFailed] is called.
+ * the app shows them. Opens the system's share sheet with it and the count as its text, which
+ * messengers put below the image, which from Android 14 on also offers to save it to the gallery
+ * (see [saveExport]). If it cannot be exported, [onFailed] is called.
  */
 @Composable
 fun rememberExport(onFailed: () -> Unit): (CountState) -> Unit {
@@ -90,7 +92,8 @@ fun rememberExport(onFailed: () -> Unit): (CountState) -> Unit {
                         }
                     }
                 }
-                context.startActivity(shareSheet(context))
+                val count = NumberFormat.getIntegerInstance(locale).format(points.size)
+                context.startActivity(shareSheet(context, count))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -161,20 +164,24 @@ private fun render(
         points.forEachIndexed { index, point ->
             val center = Offset((point.x - crop.left) * scale, (point.y - crop.top) * scale)
             val color = if (point in uncertain) UNCERTAIN_COLOR else pointColor
-            drawPoint(center, radius, pointNumbers[index + 1], color)
+            // Its viewers zoom into the image, so small points keep their numbers, shrunk.
+            drawPoint(center, radius, pointNumbers[index + 1], color, shrinkNumberToFit = true)
         }
     }
     return image.asAndroidBitmap()
 }
 
-/** The system's share sheet for the last export, with saving it to the gallery on top. */
-private fun shareSheet(context: Context): Intent {
+/**
+ * The system's share sheet for the last export with [text], with saving it to the gallery on top.
+ */
+private fun shareSheet(context: Context, text: String): Intent {
     val uri =
         FileProvider.getUriForFile(context, "${context.packageName}.photos", exportFile(context))
     val send =
         Intent(Intent.ACTION_SEND)
             .setType(MIME_TYPE)
             .putExtra(Intent.EXTRA_STREAM, uri)
+            .putExtra(Intent.EXTRA_TEXT, text)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     // The clip lets the share sheet show the image as a preview.
     send.clipData = ClipData.newRawUri(null, uri)

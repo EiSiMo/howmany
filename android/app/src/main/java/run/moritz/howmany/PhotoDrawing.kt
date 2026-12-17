@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
@@ -169,18 +170,31 @@ fun Density.pointRadius(exemplar: ImageBox?, scale: Float): Float {
 
 /**
  * A see-through dot of [radius] with its [number], which stays readable over any photo. A dot too
- * small for its number's height shows none, rather than a number spilling over the object.
+ * small for its number's height shows none, rather than a number spilling over the object; or, with
+ * [shrinkNumberToFit], one shrunk to fit, for images that are zoomed into rather than drawn anew.
  */
-fun DrawScope.drawPoint(center: Offset, radius: Float, number: TextLayoutResult, color: Color) {
+fun DrawScope.drawPoint(
+    center: Offset,
+    radius: Float,
+    number: TextLayoutResult,
+    color: Color,
+    shrinkNumberToFit: Boolean = false,
+) {
     drawCircle(color.copy(alpha = POINT_ALPHA), radius, center)
     drawCircle(POINT_OUTLINE_COLOR, radius, center, style = Stroke(POINT_OUTLINE.toPx()))
-    if (number.size.height <= 2 * radius) {
-        drawText(
-            number,
-            topLeft = center - Offset(number.size.width / 2f, number.size.height / 2f),
-        )
+    val numberScale = numberScale(number.size.height.toFloat(), radius)
+    if (numberScale == 1f || shrinkNumberToFit) {
+        scale(numberScale, pivot = center) {
+            drawText(
+                number,
+                topLeft = center - Offset(number.size.width / 2f, number.size.height / 2f),
+            )
+        }
     }
 }
+
+/** How much a number [numberHeight] tall shrinks to fit in a dot of [radius]: at most to 1. */
+fun numberScale(numberHeight: Float, radius: Float): Float = min(1f, 2 * radius / numberHeight)
 
 /**
  * The points' numbers as [drawPoint] draws them, in the user's locale, each measured only once
