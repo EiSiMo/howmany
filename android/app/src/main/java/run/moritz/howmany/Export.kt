@@ -77,7 +77,8 @@ fun rememberExport(onFailed: () -> Unit): (CountState) -> Unit {
             try {
                 withContext(Dispatchers.Default) {
                     val image =
-                        render(photo, crop, points, state.uncertain, pointColor) { density ->
+                        render(photo, crop, state.exemplar, points, state.uncertain, pointColor) {
+                            density ->
                             PointNumbers(
                                 TextMeasurer(fontFamilyResolver, density, LayoutDirection.Ltr),
                                 locale,
@@ -132,11 +133,13 @@ suspend fun saveExport(context: Context) =
 
 /**
  * The [crop] of [photo] with [points] drawn on it, enlarged if small; the points keep their size
- * relative to the image, their numbers measured by the [numbers] for a density.
+ * relative to the image and are sized from the [exemplar] as on screen, their numbers measured by
+ * the [numbers] for a density.
  */
 private fun render(
     photo: Bitmap,
     crop: ImageBox,
+    exemplar: ImageBox?,
     points: List<Point>,
     uncertain: Set<Point>,
     pointColor: Color,
@@ -154,10 +157,11 @@ private fun render(
             srcSize = IntSize(crop.width.roundToInt(), crop.height.roundToInt()),
             dstSize = size,
         )
+        val radius = pointRadius(exemplar, scale)
         points.forEachIndexed { index, point ->
             val center = Offset((point.x - crop.left) * scale, (point.y - crop.top) * scale)
             val color = if (point in uncertain) UNCERTAIN_COLOR else pointColor
-            drawPoint(center, pointNumbers[index + 1], color)
+            drawPoint(center, radius, pointNumbers[index + 1], color)
         }
     }
     return image.asAndroidBitmap()

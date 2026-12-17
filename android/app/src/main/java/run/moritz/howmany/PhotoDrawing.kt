@@ -21,6 +21,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.util.Locale
@@ -42,9 +43,15 @@ private val EXEMPLAR_CORNER_LENGTH = 16.dp
 private val EXEMPLAR_RADIUS = 8.dp
 private val EXEMPLAR_HALO = 2.dp
 private val EXEMPLAR_HALO_COLOR = Color.Black.copy(alpha = 0.3f)
-// Points keep their size on screen at any zoom. They are see-through, so the object underneath
-// stays visible while correcting.
-private val POINT_RADIUS = 10.dp
+// Points are see-through, so the object underneath stays visible while correcting. They are as
+// large as the object they count, shown at its size on screen, between these bounds: large objects
+// get points of the same size at any zoom, tiny ones dots that still stand out.
+private val MAX_POINT_RADIUS = 10.dp
+private val MIN_POINT_RADIUS = 3.dp
+// A point's radius per pixel of the exemplar's shorter side. Points of touching objects of the
+// exemplar's size lie one shorter side apart, so their dots cover 60% of the way and leave a gap of
+// 40% between them, room for their outlines and for points the model sets a little off center.
+private const val POINT_RADIUS_PER_OBJECT_SIZE = 0.3f
 private val POINT_OUTLINE = 1.5.dp
 val POINT_OUTLINE_COLOR = Color.White.copy(alpha = 0.8f)
 const val POINT_ALPHA = 0.45f
@@ -148,16 +155,31 @@ fun DrawScope.drawExemplarFrame(rect: Rect) {
 fun ImageBox.inView(viewport: Viewport) =
     Rect(viewport.toView(Offset(left, top)), viewport.toView(Offset(right, bottom)))
 
-/** A see-through dot with its [number], which stays readable over any photo. */
-fun DrawScope.drawPoint(center: Offset, number: TextLayoutResult, color: Color) {
-    drawCircle(color.copy(alpha = POINT_ALPHA), POINT_RADIUS.toPx(), center)
-    drawCircle(
-        POINT_OUTLINE_COLOR,
-        POINT_RADIUS.toPx(),
-        center,
-        style = Stroke(POINT_OUTLINE.toPx()),
+/**
+ * The radius of the points over objects the size of [exemplar] (in image pixels), shown at [scale]
+ * pixels per image pixel; without an exemplar, the largest.
+ */
+fun Density.pointRadius(exemplar: ImageBox?, scale: Float): Float {
+    val objectSize = exemplar?.let { min(it.width, it.height) * scale } ?: Float.POSITIVE_INFINITY
+    return (objectSize * POINT_RADIUS_PER_OBJECT_SIZE).coerceIn(
+        MIN_POINT_RADIUS.toPx(),
+        MAX_POINT_RADIUS.toPx(),
     )
-    drawText(number, topLeft = center - Offset(number.size.width / 2f, number.size.height / 2f))
+}
+
+/**
+ * A see-through dot of [radius] with its [number], which stays readable over any photo. A dot too
+ * small for its number's height shows none, rather than a number spilling over the object.
+ */
+fun DrawScope.drawPoint(center: Offset, radius: Float, number: TextLayoutResult, color: Color) {
+    drawCircle(color.copy(alpha = POINT_ALPHA), radius, center)
+    drawCircle(POINT_OUTLINE_COLOR, radius, center, style = Stroke(POINT_OUTLINE.toPx()))
+    if (number.size.height <= 2 * radius) {
+        drawText(
+            number,
+            topLeft = center - Offset(number.size.width / 2f, number.size.height / 2f),
+        )
+    }
 }
 
 /**

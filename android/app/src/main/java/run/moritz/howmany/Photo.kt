@@ -261,12 +261,13 @@ fun Photo(
         Canvas(Modifier.matchParentSize()) {
             val current = viewport ?: return@Canvas
             drawCropHandles(shownCrop.inView(current), handleColor)
+            val radius = pointRadius(exemplar, current.scale)
             points.forEachIndexed { index, point ->
                 val color = if (point in uncertain) UNCERTAIN_COLOR else pointColor
                 val center = current.toView(Offset(point.x, point.y))
                 val scale = animation.pointScale(point)
                 if (scale > 0) {
-                    scale(scale, center) { drawPoint(center, numbers[index + 1], color) }
+                    scale(scale, center) { drawPoint(center, radius, numbers[index + 1], color) }
                 }
             }
             val dragged = drag
