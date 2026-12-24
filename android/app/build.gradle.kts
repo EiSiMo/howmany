@@ -8,8 +8,9 @@ plugins {
 }
 
 // The GeCo2 model the app counts with, as exported by model/export.py and published as a release
-// asset, so building needs no export. A local export in model/data takes precedence; after a new
-// export, publish it as the next model-v<N> release and update the URL and checksum.
+// asset, so building needs no export. Release builds always take it, or F-Droid could not reproduce
+// them; debug builds prefer a local export in model/data, release builds only with -PlocalModel.
+// After a new export, publish it as the next model-v<N> release and update the URL and checksum.
 val modelAsset = "geco2-int8.onnx"
 val publishedModelUrl = "https://github.com/EiSiMo/howmany/releases/download/model-v3/$modelAsset"
 val publishedModelSha256 = "4b232c7dc69d2422dbcebd45377143d342e495487211a25a69e1929dd6be36d0"
@@ -192,10 +193,9 @@ val downloadModel by
         file = layout.buildDirectory.file("downloads/$modelAsset")
     }
 val localModel = modelData.resolve(modelAsset)
-val copyModel by
-    tasks.registering(CopyModelFiles::class) {
-        files.from(if (localModel.exists()) localModel else downloadModel)
-    }
+val copyPublishedModel by tasks.registering(CopyModelFiles::class) { files.from(downloadModel) }
+val copyLocalModel by tasks.registering(CopyModelFiles::class) { files.from(localModel) }
+val localModelInRelease = providers.gradleProperty("localModel").isPresent
 // FSC-147 test images the benchmark also counts, for comparing app and benchmark results.
 val copySample by
     tasks.registering(CopyModelFiles::class) {
@@ -207,8 +207,10 @@ val copySample by
 
 androidComponents {
     onVariants { variant ->
+        val useLocalModel =
+            if (variant.buildType == "release") localModelInRelease else localModel.exists()
         variant.sources.assets?.addGeneratedSourceDirectory(
-            copyModel,
+            if (useLocalModel) copyLocalModel else copyPublishedModel,
             CopyModelFiles::outputDir,
         )
         variant.androidTest
