@@ -1,0 +1,4 @@
+- Punkte auf kleinen Objekten sind jetzt kleiner und verdecken sie nicht mehr.
+- Geteilte und gespeicherte Bilder behalten die Nummer auf jedem Punkt. Zum Lesen der kleinen einfach hineinzoomen.
+- Beim Teilen wird die Anzahl auch als Text mitgeschickt.
+- 0.5.0 enthielt versehentlich ein unfertiges Zählmodell. Jetzt ist das richtige wieder drin, die Anzahl kann daher leicht abweichen.

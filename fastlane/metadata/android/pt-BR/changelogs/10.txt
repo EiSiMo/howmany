@@ -1,0 +1,4 @@
+- Os pontos sobre objetos pequenos agora são menores e não os cobrem mais.
+- As imagens compartilhadas e salvas mantêm o número em cada ponto. Amplie para ler os menores.
+- Ao compartilhar uma contagem, o número também vai como texto.
+- A versão 0.5.0 veio por engano com um modelo de contagem inacabado. O correto voltou, então as contagens podem variar um pouco.

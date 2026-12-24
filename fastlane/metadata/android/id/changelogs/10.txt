@@ -1,0 +1,4 @@
+- Titik pada objek kecil kini lebih kecil sehingga tidak lagi menutupinya.
+- Gambar yang dibagikan dan disimpan tetap menampilkan nomor di setiap titik. Perbesar gambar untuk membaca yang kecil.
+- Saat dibagikan, jumlahnya juga dikirim sebagai teks.
+- Versi 0.5.0 tidak sengaja memuat model penghitung yang belum selesai. Model yang benar sudah kembali, jadi hasil hitungan bisa sedikit berbeda.

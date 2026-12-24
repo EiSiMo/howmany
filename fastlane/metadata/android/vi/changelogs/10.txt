@@ -1,0 +1,4 @@
+- Các điểm trên vật nhỏ giờ nhỏ hơn nên không còn che mất vật.
+- Ảnh được chia sẻ và lưu giữ lại số trên từng điểm. Hãy phóng to để đọc các số nhỏ.
+- Khi chia sẻ, số đếm cũng được gửi dưới dạng văn bản.
+- Bản 0.5.0 vô tình chứa một mô hình đếm chưa hoàn thiện. Mô hình đúng đã trở lại, nên kết quả đếm có thể hơi khác.

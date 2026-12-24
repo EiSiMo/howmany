@@ -1,0 +1,4 @@
+- Küçük nesnelerin üzerindeki noktalar artık daha küçük ve nesneleri kapatmıyor.
+- Paylaşılan ve kaydedilen görsellerde her noktanın numarası korunuyor. Küçükleri okumak için yakınlaştır.
+- Paylaşırken sayı metin olarak da gönderiliyor.
+- 0.5.0 sürümünde yanlışlıkla tamamlanmamış bir sayım modeli vardı. Doğru model geri geldi, bu yüzden sayılar biraz farklı olabilir.

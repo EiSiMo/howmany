@@ -1,0 +1,4 @@
+- Les points sur les petits objets sont maintenant plus petits et ne les cachent plus.
+- Les images partagées et enregistrées gardent le numéro sur chaque point. Zoome pour lire les plus petits.
+- Le partage envoie aussi le nombre sous forme de texte.
+- La version 0.5.0 contenait par erreur un modèle de comptage inachevé. Le bon est de retour, les résultats peuvent donc légèrement changer.

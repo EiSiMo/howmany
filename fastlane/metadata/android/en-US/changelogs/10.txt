@@ -1,0 +1,4 @@
+- Points on small objects are smaller now, so they no longer cover them.
+- Shared and saved images keep the number on every point. Zoom in to read the small ones.
+- Sharing a count also sends the number as text.
+- 0.5.0 came with an unfinished counting model by mistake. The right one is back, so counts may differ slightly.

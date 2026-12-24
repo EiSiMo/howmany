@@ -1,0 +1,4 @@
+- Los puntos sobre objetos pequeños ahora son más pequeños y ya no los tapan.
+- Las imágenes compartidas y guardadas conservan el número en cada punto. Amplía la imagen para leer los pequeños.
+- Al compartir un recuento, el número también se envía como texto.
+- La versión 0.5.0 incluía por error un modelo de recuento sin terminar. Vuelve el correcto, así que los recuentos pueden variar un poco.
